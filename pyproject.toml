@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "tap-hubspot"
+version = "0.1.0"
+description = "`tap-hubspot` is a Singer tap for HubSpot, built with the Meltano Singer SDK."
+readme = "README.md"
+authors = ["Mark Estey"]
+keywords = [
+    "ELT",
+    "HubSpot",
+]
+license = "Apache-2.0"
+packages = [
+    { include = "tap_hubspot" },
+]
+
+[tool.poetry.dependencies]
+python = "<3.14,>=3.10"
+singer-sdk = "~=0.54"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+# CLI declaration
+tap-hubspot = 'tap_hubspot.tap:TapHubSpot.cli'
